@@ -1,0 +1,59 @@
+{
+ "schemaVersion":2,
+ "id": "exchangecheckmark",
+ "name": "兑换对勾",
+ "version": "1.0.0",
+ "author": "apples1949",
+ "description": "在水晶兑换界面（植物页与植物皮肤页）给「已经兑换过」的条目加一个黄色对勾 √，样式与「试玩关卡界面已通过」完全一致（同一张贴图 DebuffFinish、同样的0.5缩放与偏移）。判据直接用游戏自己的兑换记录：植物看卡片的 Unlock，皮肤看对应皮肤的 Feature解锁值——只读，不改存档结构、不写存档。进页面 /在植物↔皮肤之间切页 /换选中条目 /刚兑换成功 /关掉图鉴回来，对勾都会立刻跟上。",
+ "playInstructions": "1.进「关卡制作 →在线关卡」里的水晶兑换界面（或任何能打开水晶兑换的地方）。\n2.植物页：已经兑换过的植物卡右下角会出现一个黄色对勾 √；皮肤页（右上角按钮切到「植物皮肤」）同理，已兑换的皮肤图标右下角会有 √。\n3.还没兑换的条目不会显示对勾，兑换按钮和价格照旧。\n4.刚兑换成功的条目，√会在同一帧立刻出现，不用重开界面。\n5.想关掉对勾：选项 → Mod管理 →兑换对勾 →配置 →关掉「显示已兑换对勾」。\n本 Mod只读取兑换记录，不会修改或写入任何存档。",
+ "dependencies": [],
+ "conflicts": [],
+ "provides": {},
+ "overrides": {},
+ "scripts": [],
+ "runtimeAssembly": "Runtime/ModAssembly.dll",
+ "runtimeEntryType": "ExchangeCheckmarkEntry",
+ "runtimeApiVersion":3,
+ "runtimeAssemblyPolicy": "optional",
+ "blueprints": [],
+ "translations": [],
+ "resources": [
+ "Runtime/ModAssembly.dll"
+ ],
+ "settings": [
+ {
+ "key": "showMark",
+ "type": "bool",
+ "label": "显示已兑换对勾",
+ "group": "显示",
+ "description": "开（默认）=水晶兑换界面里已兑换的植物 /皮肤显示对勾 √。关 =完全不显示（本 Mod不做任何改动）。",
+ "applyMode": "immediate",
+ "affectsGameplay": false,
+ "default": true
+ },
+ {
+ "key": "enableLog",
+ "type": "bool",
+ "label": "输出诊断日志",
+ "group": "诊断",
+ "description": "排查问题时打开，会把运行状态写进 godot.log。平时关掉，不刷日志。",
+ "applyMode": "immediate",
+ "affectsGameplay": false,
+ "default": false
+ },
+ {
+ "key": "aboutChangelog",
+ "type": "text",
+ "label": "更新内容",
+ "group": "关于",
+ "content": "v1.0.0 ·2026-11-22\n新增：水晶兑换界面「植物」页与「植物皮肤」页，已兑换条目显示黄色对勾 √。\n对勾复用「试玩关卡已通过」的同一张贴图（DebuffFinish，uid://dpm2kwh72n3p4）、同样的0.5缩放与偏移，观感与原生一致。\n刷新时机：进入页面、植物↔皮肤切页、切换选中条目、兑换成功、关掉图鉴返回——全部即时跟随，不需要重开界面。\n只读兑换记录（卡片 Unlock /皮肤 Feature解锁值），不修改存档结构、不写存档。"
+ },
+ {
+ "key": "aboutAuthor",
+ "type": "richtext",
+ "label": "作者与链接",
+ "group": "关于",
+ "content": "兑换对勾 v1.0.0 ·作者：apples1949\n\n[url=https://space.bilibili.com/186773722]B站空间[/url]\n[url=https://apples1949.lanzouc.com/b007uuknqd]蓝奏云下载（密码762b）[/url]\n\n本模组为玩家自制 Mod，与《植物大战僵尸杂交重制版》官方无隶属关系。"
+ }
+ ]
+}
